@@ -7,11 +7,13 @@ const {
   updateVenue,
   deleteVenue,
 } = require("../controllers/venue_controller");
+const auth = require("../middlewares/auth");
+const admin = require("../middlewares/admin");
 
 router.get("/", allVenues);
 router.get("/:id", getVenueById);
-router.post("/", createVenue);
-router.put("/:id", updateVenue);
-router.delete("/:id", deleteVenue);
+router.post("/", auth, admin, createVenue);
+router.put("/:id", auth, admin, updateVenue);
+router.delete("/:id", auth, admin, deleteVenue);
 
 module.exports = router;

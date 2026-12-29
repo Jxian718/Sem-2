@@ -137,6 +137,29 @@ const events = [
     description: "Twelve hours, three stages, one ticket.",
   },
 ];
+
+const User = require("./models/User");
+
+const users = [
+  {
+    name: "Admin",
+    email: "admin@example.com",
+    password: "admin123",
+    role: "admin",
+  },
+  {
+    name: "Aisha Rahman",
+    email: "aisha@example.com",
+    password: "password123",
+    role: "user",
+  },
+  {
+    name: "Ben Tan",
+    email: "ben@example.com",
+    password: "password123",
+    role: "user",
+  },
+];
 // PASTE 1: new data goes above this line
 
 mongoose
@@ -157,6 +180,11 @@ mongoose
     });
     const newEvents = await Event.insertMany(events);
     console.log(`Seeded ${newEvents.length} events`);
+
+    // Day 3 - Users (create() runs the pre("save") hook, so passwords get hashed)
+    await User.deleteMany({});
+    const newUsers = await User.create(users);
+    console.log(`Seeded ${newUsers.length} users`);
 
     // PASTE 2: new steps go above this line
     process.exit(0);
