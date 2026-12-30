@@ -12,6 +12,7 @@ const PORT = 3000;
 app.use("/venues", venue_route);
 app.use(`/events`, event_route);
 app.use("/user", require("./routes/user_route"));
+app.use("/bookings", require("./routes/booking_route"));
 
 mongoose
   .connect(process.env.MONGODB_URI)

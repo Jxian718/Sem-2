@@ -4,7 +4,19 @@ const mongoose = require("mongoose");
 
 exports.allEvents = async (req, res) => {
   try {
-    const events = await Event.find().populate("venue");
+    const { category, venue, from, to } = req.query;
+    const requestQuery = {};
+
+    if (category !== undefined) requestQuery.category = category;
+    if (venue !== undefined) requestQuery.venue = venue;
+
+    if (from !== undefined || to !== undefined) {
+      requestQuery.date = {};
+      if (from !== undefined) requestQuery.date.$gte = from;
+      if (to !== undefined) requestQuery.date.$lte = to;
+    }
+
+    const events = await Event.find(requestQuery).populate("venue");
     res.json(events);
   } catch (err) {
     res.status(500).json({ error: err.message });
