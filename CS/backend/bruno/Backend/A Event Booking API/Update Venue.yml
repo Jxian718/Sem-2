@@ -1,0 +1,25 @@
+info:
+  name: Update Venue
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/venues/6b2d4a75b0be1e93e30e9f10
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Updated Hall",
+        "address": "Jalan Burma",
+        "city": "Penang",
+        "capacity": "200"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

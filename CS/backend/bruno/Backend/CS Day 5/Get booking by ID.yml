@@ -1,0 +1,25 @@
+info:
+  name: Get booking by ID
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: http://localhost:3000/bookings/6b360556da0d848042d2c08a
+  body:
+    type: json
+    data: |-
+      {
+        "event": "6b34a5b006500da20ca4f762",
+        "tickets": 2
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM0YTViMDA2NTAwZGEyMGNhNGY3NmYiLCJpYXQiOjE3OTg3MDE5MzksImV4cCI6MTc5ODc4ODMzOX0.HoEiwUgmjDhG4KVS7_koYz31Gb2TK13PzVjRH7_WjGo
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

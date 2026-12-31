@@ -1,0 +1,16 @@
+info:
+  name: Get event by ID
+  type: http
+  seq: 12
+
+http:
+  method: GET
+  url: http://localhost:3000/events/6b34a5b006500da20ca4f762
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

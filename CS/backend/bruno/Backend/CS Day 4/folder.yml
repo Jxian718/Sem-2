@@ -1,0 +1,7 @@
+info:
+  name: CS Day 4
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

@@ -1,0 +1,25 @@
+info:
+  name: Me
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: http://localhost:3000/user/me
+  body:
+    type: json
+    data: |-
+      {
+        "email": "admin@example.com",
+        "password": "admin123"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjMzYWY1NWY5NjcxYjgzZDY1MDg0MjkiLCJpYXQiOjE3OTg1NTAxMjUsImV4cCI6MTc5ODYzNjUyNX0.vvl1vu3s0K2GhOmvjhuU2mcwqnvXjteb8j6DynIOhfU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

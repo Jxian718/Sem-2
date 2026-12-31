@@ -1,0 +1,24 @@
+info:
+  name: Update Event
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: http://localhost:3000/events/6b34a5b006500da20ca4f762
+  body:
+    type: json
+    data: |-
+      {
+        "price": 50
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM0YTViMDA2NTAwZGEyMGNhNGY3NmUiLCJpYXQiOjE3OTg3MDE2NTksImV4cCI6MTc5ODc4ODA1OX0.4lC_QtBu6gIqhMwEQMp9I5UApH6RlHTSY8uqI9xAV4k
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
