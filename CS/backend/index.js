@@ -14,6 +14,10 @@ app.use(`/events`, event_route);
 app.use("/user", require("./routes/user_route"));
 app.use("/bookings", require("./routes/booking_route"));
 
+app.use((req, res) => {
+  res.status(404).json({ error: "Route not found" });
+});
+
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {

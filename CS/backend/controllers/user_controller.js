@@ -8,6 +8,9 @@ exports.register = async (req, res) => {
     await user.save();
     res.status(201).json({ message: "User registered" });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(400).json({ error: "Email already used" });
+    }
     res.status(400).json({ error: error.message });
   }
 };
@@ -28,4 +31,10 @@ exports.login = async (req, res) => {
   }
 };
 
-exports.me = (req, res) => res.json(req.user);
+exports.me = (req, res) => {
+  try {
+    res.json(req.user);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+};

@@ -19,7 +19,7 @@ exports.allEvents = async (req, res) => {
     const events = await Event.find(requestQuery).populate("venue");
     res.json(events);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(400).json({ error: err.message });
   }
 };
 
@@ -28,8 +28,8 @@ exports.getEventById = async (req, res) => {
     const { id } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(404).json({
-        error: "Event not found",
+      return res.status(400).json({
+        error: "Invalid id",
       });
     }
 
@@ -43,7 +43,7 @@ exports.getEventById = async (req, res) => {
 
     res.json(event);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(400).json({ error: err.message });
   }
 };
 
